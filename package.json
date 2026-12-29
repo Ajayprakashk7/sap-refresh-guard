@@ -1,0 +1,25 @@
+{
+  "name": "sap-refresh-guard",
+  "version": "1.0.0",
+  "description": "Offline post-refresh safety checker for SAP system copies. Analyse CSV/JSON exports for inherited production RFC destinations, logical systems, jobs, mail routing, partner profiles, transport routes, printers and users before opening a refreshed target — no SAP connection.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ajay Prakash",
+  "homepage": "https://github.com/Ajayprakashk7/sap-refresh-guard",
+  "repository": { "type": "git", "url": "git+https://github.com/Ajayprakashk7/sap-refresh-guard.git" },
+  "bugs": { "url": "https://github.com/Ajayprakashk7/sap-refresh-guard/issues" },
+  "keywords": ["sap","basis","system-copy","refresh","post-processing","rfc","bdls","audit","offline","safety"],
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" } },
+  "bin": { "sap-refresh-guard": "./dist/cli.js" },
+  "files": ["dist","skills","examples","README.md","LICENSE","CHANGELOG.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "example": "npm run build && node dist/cli.js analyze examples/do-not-open --baseline examples/baseline-qas --as-of 2026-12-30 --out examples --name sample-report --anonymise --fail-on never"
+  },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" }
+}
