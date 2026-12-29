@@ -1,0 +1,2 @@
+partner,partner_type,port,rfc_destination,message_type
+DEVCLNT100,LS,DEV_PORT,DEVCLNT100,ORDERS

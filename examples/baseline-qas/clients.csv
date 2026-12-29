@@ -1,0 +1,3 @@
+client,logical_system,client_role,change_option,description
+100,QASCLNT100,T,No changes allowed,Test client
+200,QASCLNT200,T,No changes allowed,Test client 200

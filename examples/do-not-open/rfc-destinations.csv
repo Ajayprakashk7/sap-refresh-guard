@@ -1,0 +1,5 @@
+destination;type;target_host;target_sid;trusted;stored_user;description
+PRDCLNT100;3;prd-app01.example.com;PRD;Y;RFC_PRD_USER;Inherited production RFC
+BANK_INTERFACE;3;prd-app01.example.com;PRD;N;BANK_RFC;Bank interface copied from PRD
+DEVCLNT100;3;dev-app01.example.com;DEV;N;;Development system
+QAS_SELF;3;qas-app01.example.com;QAS;N;;Self reference

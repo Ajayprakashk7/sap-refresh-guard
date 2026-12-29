@@ -1,0 +1,2 @@
+connection,db_host,db_name
+PRD_REPORTING,prd-db01.example.com,PRD

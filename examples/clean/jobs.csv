@@ -1,0 +1,4 @@
+job_name,status,periodic,program,variant,recipient,created_by
+QAS_HOUSEKEEPING,released,Y,RSBTCDEL2,QAS_WEEKLY,basis@example.com,QAS_ADMIN
+INVOICE_RUN,scheduled,N,RFKORD50,QAS_TEST,basis@example.com,QAS_ADMIN
+OLD_REPORT,finished,Y,ZREPORT,QAS_OLD,,QAS_ADMIN

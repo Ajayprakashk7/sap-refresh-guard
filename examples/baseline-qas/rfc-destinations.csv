@@ -1,0 +1,3 @@
+destination,type,target_host,target_sid,trusted,stored_user,description
+DEVCLNT100,3,dev-app01.example.com,DEV,Y,,Approved trust to DEV
+QAS_SELF,3,qas-app01.example.com,QAS,N,,Self reference

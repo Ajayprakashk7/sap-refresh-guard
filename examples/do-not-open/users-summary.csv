@@ -1,0 +1,6 @@
+user,user_type,locked,password_reset
+JDOE,dialog,N,N
+ASMITH,dialog,N,N
+BATCH_PRD,system,N,N
+LOCKED_USER,dialog,Y,N
+RESET_USER,dialog,N,Y

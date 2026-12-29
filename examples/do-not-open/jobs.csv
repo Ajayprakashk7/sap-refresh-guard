@@ -1,0 +1,5 @@
+job_name,status,periodic,program,variant,recipient,created_by
+INVOICE_RUN,released,Y,RFKORD50,PRD_MONTHLY,billing@customer.example.org,BATCH_PRD
+DUNNING_RUN,released,Y,RFMAHN00,PRD_DUNNING,,BATCH_PRD
+QAS_HOUSEKEEPING,released,Y,RSBTCDEL2,QAS_WEEKLY,,QAS_ADMIN
+OLD_REPORT,finished,Y,ZREPORT,PRD_OLD,,BATCH_PRD

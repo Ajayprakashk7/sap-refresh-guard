@@ -1,0 +1,12 @@
+{
+  "source": { "sid": "PRD", "hosts": ["prd-app01.example.com", "prd-db01.example.com"], "logicalSystems": ["PRDCLNT100", "PRDCLNT200"] },
+  "target": { "sid": "QAS", "hosts": ["qas-app01.example.com"], "logicalSystems": ["QASCLNT100", "QASCLNT200"] },
+  "environmentClass": "quality",
+  "allowedExternalHosts": ["dev-app01.example.com"],
+  "allowedMailDomains": ["example.com", "test.example.com"],
+  "mailPolicy": "block-external",
+  "jobPolicy": "no-released",
+  "allowedJobs": ["QAS_HOUSEKEEPING"],
+  "thresholds": { "maxUnlockedDialogUsersNotReset": 0, "maxQueuedExternalMail": 0 },
+  "acceptedRisks": []
+}

@@ -1,0 +1,324 @@
+{
+  "tool": "sap-refresh-guard",
+  "version": "1.0.0",
+  "asOf": "2026-12-30",
+  "verdict": "SAFE-TO-OPEN",
+  "verdictReason": "All checks passed on complete evidence. Open under normal change control; this tool does not replace your post-copy runbook sign-off.",
+  "profile": {
+    "source": {
+      "sid": "SID-7524AF",
+      "hosts": [
+        "HOST-F44E3C",
+        "HOST-DBF52E"
+      ],
+      "logicalSystems": [
+        "LOGSYS-1E96DE",
+        "LOGSYS-99E210"
+      ]
+    },
+    "target": {
+      "sid": "SID-91B956",
+      "hosts": [
+        "HOST-0BBA37"
+      ],
+      "logicalSystems": [
+        "LOGSYS-D952C3",
+        "LOGSYS-224508"
+      ]
+    },
+    "environmentClass": "quality",
+    "allowedExternalHosts": [
+      "HOST-C86089"
+    ],
+    "allowedMailDomains": [
+      "DOMAIN-FB40CB",
+      "DOMAIN-4AFD7E"
+    ],
+    "mailPolicy": "block-external",
+    "jobPolicy": "no-released",
+    "allowedJobs": [
+      "SID-91B956_HOUSEKEEPING"
+    ],
+    "thresholds": {
+      "maxUnlockedDialogUsersNotReset": 0,
+      "maxQueuedExternalMail": 0
+    },
+    "acceptedRisks": []
+  },
+  "anonymised": true,
+  "inputs": [
+    {
+      "dataset": "rfc",
+      "fileName": "rfc-destinations.csv",
+      "present": true,
+      "rows": 2,
+      "sha256": "6ae880d7d04374bb643bb3d5879447e3ee7158c8a239d98b33df8d1adb417575"
+    },
+    {
+      "dataset": "clients",
+      "fileName": "clients.csv",
+      "present": true,
+      "rows": 2,
+      "sha256": "0953796a79ec085ed2fbab652f2cb42907a5d1739c2d28d94b1730d5c9f7df80"
+    },
+    {
+      "dataset": "logicalSystems",
+      "fileName": "logical-systems.csv",
+      "present": true,
+      "rows": 2,
+      "sha256": "6caa5a952dfcc82bee164a19e435adc07267dcb02ead1762527e82acf2dd4e48"
+    },
+    {
+      "dataset": "jobs",
+      "fileName": "jobs.csv",
+      "present": true,
+      "rows": 3,
+      "sha256": "d3bbd6ddaa5dc5656e628c4881bd393e8845ed51a4255afb82c049124396e310"
+    },
+    {
+      "dataset": "mailConfig",
+      "fileName": "mail-config.csv",
+      "present": true,
+      "rows": 1,
+      "sha256": "676fe915117b23a614bca17d9ccb63327d2d305ff496bd384ace017f3c43b25b"
+    },
+    {
+      "dataset": "sostQueue",
+      "fileName": "sost-queue.csv",
+      "present": true,
+      "rows": 1,
+      "sha256": "d239670cd84e22a2352adc7bb9f171e2a6d12cb5d44150adb82176739896a912"
+    },
+    {
+      "dataset": "partners",
+      "fileName": "partner-profiles.csv",
+      "present": true,
+      "rows": 1,
+      "sha256": "854239c1656e673b8913c7f2ce1e17852a0ca91845441ad40f35563906102c7f"
+    },
+    {
+      "dataset": "transport",
+      "fileName": "transport-routes.csv",
+      "present": true,
+      "rows": 1,
+      "sha256": "f2260520a4b540cf603dd40f6325eb9ae921fd131dfb27e9ed89a9a1f01b69b9"
+    },
+    {
+      "dataset": "printers",
+      "fileName": "printers.csv",
+      "present": true,
+      "rows": 1,
+      "sha256": "2131ff9a7c81151019e9ebfd76bc75e345e8c1b2a59abe60cce61331cb0cbb38"
+    },
+    {
+      "dataset": "users",
+      "fileName": "users-summary.csv",
+      "present": true,
+      "rows": 3,
+      "sha256": "0b42446de28c7c789c6d50d1591be306b8157c8ea4f1e989323134af2fc87b2c"
+    },
+    {
+      "dataset": "changeOptions",
+      "fileName": "change-options.csv",
+      "present": true,
+      "rows": 2,
+      "sha256": "3b84c31a9453503523f4c09b331eee7b4ce4aed8e04f85be2b4b83ba998016c7"
+    },
+    {
+      "dataset": "dbConnections",
+      "fileName": "db-connections.csv",
+      "present": true,
+      "rows": 1,
+      "sha256": "2161588b756afa1316e9189bed8edc57fe70cd6d3cf0d42078286f8221bb0708"
+    },
+    {
+      "dataset": "logonGroups",
+      "fileName": "logon-groups.csv",
+      "present": true,
+      "rows": 1,
+      "sha256": "55816123fc0c849f77b936e542695e67e1901d7f9ccf53c7b2b48db0b2652bb8"
+    }
+  ],
+  "checks": [
+    {
+      "id": "RG-001",
+      "title": "RFC destination still points at source/production",
+      "severity": "critical",
+      "status": "pass",
+      "transaction": "SM59",
+      "remediation": "Repoint or delete inherited RFC destinations in SM59; recreate target-appropriate destinations from the pre-refresh baseline. Test connections only after this passes.",
+      "dataset": "rfc",
+      "findings": []
+    },
+    {
+      "id": "RG-002",
+      "title": "Trusted RFC relationship to source/production",
+      "severity": "critical",
+      "status": "pass",
+      "transaction": "SM59 / SMT1",
+      "remediation": "Remove trusted-system relationships inherited from production (SMT1/SMT2) unless a documented, approved trust to that exact system is required.",
+      "dataset": "rfc",
+      "findings": []
+    },
+    {
+      "id": "RG-003",
+      "title": "Stored logon user in RFC destination to production",
+      "severity": "high",
+      "status": "pass",
+      "transaction": "SM59",
+      "remediation": "Clear stored logon data in inherited destinations; issue target-specific technical users with least privilege if a connection is genuinely needed.",
+      "dataset": "rfc",
+      "findings": []
+    },
+    {
+      "id": "RG-004",
+      "title": "Logical system name still carries source name (BDLS not run)",
+      "severity": "critical",
+      "status": "pass",
+      "transaction": "BDLS",
+      "remediation": "Run BDLS to convert source logical system names to the target names in every client, then re-check partner profiles, ALE distribution model and workflow.",
+      "dataset": "logicalSystems",
+      "findings": []
+    },
+    {
+      "id": "RG-005",
+      "title": "Client logical system does not match target expectation",
+      "severity": "high",
+      "status": "pass",
+      "transaction": "SCC4 / BD54",
+      "remediation": "Assign each client its target logical system in SCC4 (after BDLS); a mismatch breaks ALE/IDoc routing and can send documents to production partners.",
+      "dataset": "clients",
+      "findings": []
+    },
+    {
+      "id": "RG-006",
+      "title": "Released periodic background jobs copied from production still scheduled",
+      "severity": "high",
+      "status": "pass",
+      "transaction": "SM37 / BTCTRNS1",
+      "remediation": "Suspend inherited jobs (BTCTRNS1 / SM37) before opening; release only target-approved jobs from the allowlist after variant/recipient review.",
+      "dataset": "jobs",
+      "findings": []
+    },
+    {
+      "id": "RG-007",
+      "title": "Job variant or spool recipient still references production/external party",
+      "severity": "high",
+      "status": "pass",
+      "transaction": "SM37 / SE38 variants",
+      "remediation": "Review variants and spool recipients of every released job; replace production variants/recipients with target-safe values or deschedule the job.",
+      "dataset": "jobs",
+      "findings": []
+    },
+    {
+      "id": "RG-008",
+      "title": "Mail node active with external routing allowed",
+      "severity": "critical",
+      "status": "pass",
+      "transaction": "SCOT",
+      "remediation": "Deactivate the SMTP node in SCOT or restrict its address area to allowlisted test domains before opening; inherited production routing will deliver real mail.",
+      "dataset": "mailConfig",
+      "findings": []
+    },
+    {
+      "id": "RG-009",
+      "title": "Queued SOST mail addressed to external recipients",
+      "severity": "critical",
+      "status": "pass",
+      "transaction": "SOST",
+      "remediation": "Delete or hold queued send requests in SOST before activating any mail node; copied production queues will be delivered on first send run.",
+      "dataset": "sostQueue",
+      "findings": []
+    },
+    {
+      "id": "RG-010",
+      "title": "Partner profile port/RFC still routes to production partner",
+      "severity": "critical",
+      "status": "pass",
+      "transaction": "WE20 / WE21",
+      "remediation": "Repoint partner profile ports (WE21) and RFC destinations (WE20) to target/test partners; inherited profiles send IDocs to real production partners.",
+      "dataset": "partners",
+      "findings": []
+    },
+    {
+      "id": "RG-011",
+      "title": "Transport route or domain controller still involves production",
+      "severity": "high",
+      "status": "pass",
+      "transaction": "STMS",
+      "remediation": "Restore the target's TMS configuration from the pre-refresh baseline (STMS): domain controller and routes must match the target landscape, not production's.",
+      "dataset": "transport",
+      "findings": []
+    },
+    {
+      "id": "RG-012",
+      "title": "Printer/output device points at production spool or host",
+      "severity": "medium",
+      "status": "pass",
+      "transaction": "SPAD",
+      "remediation": "Restore target output devices in SPAD from the baseline; inherited devices print production documents (invoices, labels) on real printers.",
+      "dataset": "printers",
+      "findings": []
+    },
+    {
+      "id": "RG-013",
+      "title": "Dialog users unlocked with production passwords not reset",
+      "severity": "high",
+      "status": "pass",
+      "transaction": "SU01 / SU10",
+      "remediation": "Lock inherited dialog users or force a password reset (SU10 mass change) before opening; production passwords must not work in the target. Counts only — never export password values.",
+      "dataset": "users",
+      "findings": []
+    },
+    {
+      "id": "RG-014",
+      "title": "Client role / change option still production-like",
+      "severity": "high",
+      "status": "pass",
+      "transaction": "SCC4",
+      "remediation": "Set the client role to the target class (e.g. Test/Customizing) and change options appropriately in SCC4; a 'Production' role suppresses warnings and misleads every downstream check.",
+      "dataset": "clients",
+      "findings": []
+    },
+    {
+      "id": "RG-015",
+      "title": "SE06 system change option set to modifiable in non-development target",
+      "severity": "medium",
+      "status": "pass",
+      "transaction": "SE06",
+      "remediation": "Set SE06 namespaces/components to 'Not modifiable' in quality/production-like targets; modifiable settings inherited from a copy invite direct changes without transport.",
+      "dataset": "changeOptions",
+      "findings": []
+    },
+    {
+      "id": "RG-016",
+      "title": "Secondary database connection (DBCO) points at source host",
+      "severity": "critical",
+      "status": "pass",
+      "transaction": "DBACOCKPIT / DBCO",
+      "remediation": "Delete or repoint inherited DBCO connections; a secondary connection to the production database lets target code read/write production data directly.",
+      "dataset": "dbConnections",
+      "findings": []
+    },
+    {
+      "id": "RG-017",
+      "title": "Logon group / operation mode references source hosts",
+      "severity": "medium",
+      "status": "pass",
+      "transaction": "SMLG / RZ12",
+      "remediation": "Rebuild logon groups and operation-mode assignments (SMLG/RZ12) from target instances only; inherited entries reference hosts that do not belong to this system.",
+      "dataset": "logonGroups",
+      "findings": []
+    }
+  ],
+  "summary": {
+    "pass": 17,
+    "fail": 0,
+    "unknown": 0,
+    "accepted": 0,
+    "criticalFailures": 0,
+    "highFailures": 0
+  },
+  "checklist": [],
+  "expiredAcceptances": []
+}

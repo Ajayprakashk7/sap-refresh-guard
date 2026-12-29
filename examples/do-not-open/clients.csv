@@ -1,0 +1,3 @@
+client,logical_system,client_role,change_option,description
+100,PRDCLNT100,P,No changes allowed,Production client copied
+200,PRDCLNT200,P,No changes allowed,Second production client

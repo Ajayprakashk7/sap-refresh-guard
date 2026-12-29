@@ -1,0 +1,3 @@
+partner,partner_type,port,rfc_destination,message_type
+PRDCLNT100,LS,PRD_PORT,PRDCLNT100,ORDERS
+BANK_PARTNER,LI,BANK_PORT,BANK_INTERFACE,PAYEXT

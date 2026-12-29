@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SAP Refresh Guard — SAFE-TO-OPEN</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem;line-height:1.45}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.35rem .5rem;text-align:left}.verdict{color:#fff;background:#137333;padding:1rem;border-radius:.5rem}code{font-size:.8em;word-break:break-all}</style></head>
+<body><h1>SAP Refresh Guard — post-refresh safety report</h1>
+<div class="verdict"><strong>Verdict: SAFE-TO-OPEN</strong><br>All checks passed on complete evidence. Open under normal change control; this tool does not replace your post-copy runbook sign-off.</div>
+<p>Source SID-7524AF → Target SID-91B956 (quality) · As of 2026-12-30 · sap-refresh-guard 1.0.0 · Anonymised: yes<br>
+Checks: 17 pass, 0 fail (0 critical, 0 high), 0 unknown, 0 accepted-risk</p>
+<h2>Checks</h2><table><tr><th>ID</th><th>Severity</th><th>Status</th><th>Check</th><th>Transaction</th></tr><tr><td>RG-001</td><td>critical</td><td>PASS</td><td>RFC destination still points at source/production</td><td>SM59</td></tr>
+<tr><td>RG-002</td><td>critical</td><td>PASS</td><td>Trusted RFC relationship to source/production</td><td>SM59 / SMT1</td></tr>
+<tr><td>RG-003</td><td>high</td><td>PASS</td><td>Stored logon user in RFC destination to production</td><td>SM59</td></tr>
+<tr><td>RG-004</td><td>critical</td><td>PASS</td><td>Logical system name still carries source name (BDLS not run)</td><td>BDLS</td></tr>
+<tr><td>RG-005</td><td>high</td><td>PASS</td><td>Client logical system does not match target expectation</td><td>SCC4 / BD54</td></tr>
+<tr><td>RG-006</td><td>high</td><td>PASS</td><td>Released periodic background jobs copied from production still scheduled</td><td>SM37 / BTCTRNS1</td></tr>
+<tr><td>RG-007</td><td>high</td><td>PASS</td><td>Job variant or spool recipient still references production/external party</td><td>SM37 / SE38 variants</td></tr>
+<tr><td>RG-008</td><td>critical</td><td>PASS</td><td>Mail node active with external routing allowed</td><td>SCOT</td></tr>
+<tr><td>RG-009</td><td>critical</td><td>PASS</td><td>Queued SOST mail addressed to external recipients</td><td>SOST</td></tr>
+<tr><td>RG-010</td><td>critical</td><td>PASS</td><td>Partner profile port/RFC still routes to production partner</td><td>WE20 / WE21</td></tr>
+<tr><td>RG-011</td><td>high</td><td>PASS</td><td>Transport route or domain controller still involves production</td><td>STMS</td></tr>
+<tr><td>RG-012</td><td>medium</td><td>PASS</td><td>Printer/output device points at production spool or host</td><td>SPAD</td></tr>
+<tr><td>RG-013</td><td>high</td><td>PASS</td><td>Dialog users unlocked with production passwords not reset</td><td>SU01 / SU10</td></tr>
+<tr><td>RG-014</td><td>high</td><td>PASS</td><td>Client role / change option still production-like</td><td>SCC4</td></tr>
+<tr><td>RG-015</td><td>medium</td><td>PASS</td><td>SE06 system change option set to modifiable in non-development target</td><td>SE06</td></tr>
+<tr><td>RG-016</td><td>critical</td><td>PASS</td><td>Secondary database connection (DBCO) points at source host</td><td>DBACOCKPIT / DBCO</td></tr>
+<tr><td>RG-017</td><td>medium</td><td>PASS</td><td>Logon group / operation mode references source hosts</td><td>SMLG / RZ12</td></tr></table>
+<h2>Findings (evidence)</h2><p>None.</p>
+<h2>Pre-open checklist (in order)</h2><p>Nothing outstanding. Open under normal change control.</p>
+
+<h2>Input evidence (SHA-256)</h2><table><tr><th>Dataset</th><th>File</th><th>Rows</th><th>SHA-256</th></tr><tr><td>rfc</td><td>rfc-destinations.csv</td><td>2</td><td><code>6ae880d7d04374bb643bb3d5879447e3ee7158c8a239d98b33df8d1adb417575</code></td></tr>
+<tr><td>clients</td><td>clients.csv</td><td>2</td><td><code>0953796a79ec085ed2fbab652f2cb42907a5d1739c2d28d94b1730d5c9f7df80</code></td></tr>
+<tr><td>logicalSystems</td><td>logical-systems.csv</td><td>2</td><td><code>6caa5a952dfcc82bee164a19e435adc07267dcb02ead1762527e82acf2dd4e48</code></td></tr>
+<tr><td>jobs</td><td>jobs.csv</td><td>3</td><td><code>d3bbd6ddaa5dc5656e628c4881bd393e8845ed51a4255afb82c049124396e310</code></td></tr>
+<tr><td>mailConfig</td><td>mail-config.csv</td><td>1</td><td><code>676fe915117b23a614bca17d9ccb63327d2d305ff496bd384ace017f3c43b25b</code></td></tr>
+<tr><td>sostQueue</td><td>sost-queue.csv</td><td>1</td><td><code>d239670cd84e22a2352adc7bb9f171e2a6d12cb5d44150adb82176739896a912</code></td></tr>
+<tr><td>partners</td><td>partner-profiles.csv</td><td>1</td><td><code>854239c1656e673b8913c7f2ce1e17852a0ca91845441ad40f35563906102c7f</code></td></tr>
+<tr><td>transport</td><td>transport-routes.csv</td><td>1</td><td><code>f2260520a4b540cf603dd40f6325eb9ae921fd131dfb27e9ed89a9a1f01b69b9</code></td></tr>
+<tr><td>printers</td><td>printers.csv</td><td>1</td><td><code>2131ff9a7c81151019e9ebfd76bc75e345e8c1b2a59abe60cce61331cb0cbb38</code></td></tr>
+<tr><td>users</td><td>users-summary.csv</td><td>3</td><td><code>0b42446de28c7c789c6d50d1591be306b8157c8ea4f1e989323134af2fc87b2c</code></td></tr>
+<tr><td>changeOptions</td><td>change-options.csv</td><td>2</td><td><code>3b84c31a9453503523f4c09b331eee7b4ce4aed8e04f85be2b4b83ba998016c7</code></td></tr>
+<tr><td>dbConnections</td><td>db-connections.csv</td><td>1</td><td><code>2161588b756afa1316e9189bed8edc57fe70cd6d3cf0d42078286f8221bb0708</code></td></tr>
+<tr><td>logonGroups</td><td>logon-groups.csv</td><td>1</td><td><code>55816123fc0c849f77b936e542695e67e1901d7f9ccf53c7b2b48db0b2652bb8</code></td></tr></table>
+<hr><p>Offline analysis of exports only. This tool never connects to SAP and cannot prove a target is safe beyond the exports supplied; missing exports are UNKNOWN, never OK.</p>
+</body></html>

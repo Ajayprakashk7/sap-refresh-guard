@@ -1,0 +1,3 @@
+device,host,spool_server,access_method
+INVOICE_PRINTER,prd-app01.example.com,prd-app01.example.com,U
+QAS_LABEL,qas-app01.example.com,qas-app01.example.com,U

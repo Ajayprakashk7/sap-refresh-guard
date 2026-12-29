@@ -1,0 +1,4 @@
+recipient,status,count
+customer1@customer.example.org,waiting,42
+customer2@customer.example.org,waiting,17
+internal@example.com,waiting,3
