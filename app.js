@@ -39,3 +39,9 @@
     });
   }));
 })();
+
+(() => {
+ const buttons=[...document.querySelectorAll('[data-filter]')],rows=[...document.querySelectorAll('[data-group]')],status=document.querySelector('#filter-status');
+ function update(group){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===group)));let count=0;rows.forEach(r=>{r.hidden=group!=='all'&&r.dataset.group!==group;if(!r.hidden)count++;});status.textContent=count+' displayed / '+rows.length+' fictional entries';}
+ buttons.forEach(b=>b.addEventListener('click',()=>update(b.dataset.filter)));
+})();
