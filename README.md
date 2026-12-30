@@ -2,6 +2,9 @@
 
 ![sap-refresh-guard](assets/readme-banner.png)
 
+[![CI](https://github.com/Ajayprakashk7/sap-refresh-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/Ajayprakashk7/sap-refresh-guard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Offline post-refresh safety checker for SAP system copies.** After a system copy/refresh
 (e.g. PRD → QAS), the target silently inherits production RFC destinations, logical system
 names, released background jobs, mail/SOST routing, partner profiles, transport routes,
@@ -42,7 +45,7 @@ partner, DBCO and transport configuration all still point at production. The gen
 anonymised report is in [`examples/sample-report.md`](examples/sample-report.md)
 (also `.html`/`.json`); the clean counterpart is `examples/clean-report.*`.
 
-## Install (from source)
+## Quick start (<60 seconds, from source)
 
 This package is **not published to npm** — there is no `npx sap-refresh-guard`. Build from source:
 
@@ -51,7 +54,8 @@ git clone https://github.com/Ajayprakashk7/sap-refresh-guard.git
 cd sap-refresh-guard
 npm install        # dev dependencies only (TypeScript); runtime has zero dependencies
 npm run build
-node dist/cli.js --help
+node dist/cli.js analyze examples/do-not-open --baseline examples/baseline-qas --as-of 2026-12-30 --out /tmp/srg-readme --name sample --fail-on never
+# Verdict: DO-NOT-OPEN (see Sample output above)
 ```
 
 ## Usage
@@ -178,7 +182,7 @@ reports outside the owning team. Fixtures in this repo are entirely fictional.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [ISSUES.md](ISSUES.md) for starter issues.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [ISSUES.md](ISSUES.md) for starter issues, or pick a [good first issue](https://github.com/Ajayprakashk7/sap-refresh-guard/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 Security reports: [SECURITY.md](SECURITY.md).
 
 ## Licence
